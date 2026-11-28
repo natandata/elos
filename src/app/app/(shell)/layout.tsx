@@ -5,10 +5,6 @@ import { ViewAsBanner } from "@/components/shell/ViewAsBanner";
 import { AnnouncementModal, type ActiveAnnouncement } from "@/components/announcements/AnnouncementModal";
 import { ComebackModal, type ComebackOffer } from "@/components/announcements/ComebackModal";
 import { BirthdayModal } from "@/components/announcements/BirthdayModal";
-import { EventBanner } from "@/components/event/EventBanner";
-import { AttendanceCard } from "@/components/event/AttendanceCard";
-import { TribeLoginCard } from "@/components/event/TribeLoginCard";
-import { getRsvpState } from "@/lib/event/server";
 import { GenerosityPoll } from "@/components/announcements/GenerosityPoll";
 import { needsGuardianAck, needsStatusCheck, requireProfile } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -21,7 +17,6 @@ const NAV: Record<string, NavItem[]> = {
     { href: "/app/admin/ajuda", label: "Pedidos de Ajuda", icon: "🆘" },
     { href: "/app/admin/avisos", label: "Avisos", icon: "📣" },
     { href: "/app/admin/retencao", label: "Retenção", icon: "📈" },
-    { href: "/app/admin/acampadentro", label: "Acampadentro · tribos", icon: "🏕️" },
     { href: "/app/admin/babel-conversas", label: "Conversas do Babel", icon: "🎤" },
     {
       href: "/app/admin/jogos",
@@ -266,13 +261,7 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     ...(item.href === "/app/chat" ? { badge: chatUnread } : {}),
     ...(item.children ? { children: item.children.map(withChatBadge) } : {}),
   });
-  // gestora do Acampadentro (ex.: uma líder): ganha só o item "Acampadentro · tribos" no menu
-  let baseNav = NAV[profile.role] ?? NAV.cria;
-  if (profile.role !== "admin" && !viewingAs) {
-    const { data: manager } = await supabase.from("acampadentro_managers").select("user_id").eq("user_id", profile.id).maybeSingle();
-    if (manager) baseNav = [baseNav[0], { href: "/app/admin/acampadentro", label: "Acampadentro · tribos", icon: "🏕️" }, ...baseNav.slice(1)];
-  }
-  const navItems = baseNav.map(withChatBadge);
+  const navItems = (NAV[profile.role] ?? NAV.cria).map(withChatBadge);
 
   // líder homem tem cor própria (vermelho); líder mulher mantém o rosa,
   // igual às crias — só o líder homem sai do amarelo padrão masculino
@@ -295,11 +284,8 @@ export default async function AppLayout({ children }: { children: React.ReactNod
         role={profile.role}
         showOnboarding={!profile.onboarding_completed_at}
       >
-        <EventBanner />
         {children}
       </AppShell>
-      {!viewingAs && !pending ? <TribeLoginCard name={profile.full_name || "Participante"} /> : null}
-      {!viewingAs && !pending ? <AttendanceCard state={await getRsvpState()} /> : null}
       {!viewingAs && !profile.birth_date ? <BirthdayModal /> : null}
       {comeback && profile.birth_date ? <ComebackModal key={comeback.id} offer={comeback} /> : null}
       {announcement && !comeback && profile.birth_date ? (

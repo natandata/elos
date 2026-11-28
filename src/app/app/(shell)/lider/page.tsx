@@ -16,8 +16,7 @@ import { CriaDaSemana } from "@/components/CriaDaSemana";
 import { OpenChallengeBanner } from "@/components/OpenChallengeBanner";
 import { StoriesTray } from "@/components/profile/StoriesTray";
 import { HomeHighlights } from "@/components/home/HomeHighlights";
-import { RsvpMaybeCard } from "@/components/event/RsvpMaybeCard";
-import { PaymentCard } from "@/components/event/PaymentCard";
+import { ReliquiasWinners } from "@/components/ReliquiasWinners";
 import { getEloStoriesTray } from "@/lib/stories";
 import { statusDayCutoffUTC } from "@/lib/auth";
 import {
@@ -29,7 +28,6 @@ import {
   relativeDay,
   type StatusLevel,
 } from "@/lib/types";
-import { TribeTag } from "@/components/event/TribeTag";
 
 // "Online agora" pro contador ao vivo do Elo — mesma janela usada no admin
 // pra marcar presença (ver src/app/app/(shell)/admin/usuarios/page.tsx).
@@ -230,8 +228,7 @@ export default async function LiderDashboard() {
         title={`Olá, ${(profile.full_name || "Líder").split(" ")[0]}!`}
         subtitle={`${eloName} · ${crias.length} cria(s) sob sua responsabilidade.`}
       />
-      <PaymentCard />
-      <RsvpMaybeCard />
+      <ReliquiasWinners userId={profile.id} />
       <HomeHighlights />
 
       <WeeklyPushNudge eligible={showPushNudge} />
@@ -360,7 +357,7 @@ export default async function LiderDashboard() {
                     </span>
                     <Avatar url={c.avatar_url} name={c.full_name} size={30} />
                     <span className={`truncate ${i === 0 ? "text-base font-bold" : "text-sm font-medium"}`}>
-                      {c.full_name || "Sem nome"} <TribeTag userId={c.id} size="xs" />
+                      {c.full_name || "Sem nome"}
                     </span>
                   </span>
                   <span className={`shrink-0 tabular-nums ${i === 0 ? "text-sm font-bold" : "text-xs text-[var(--muted)]"}`}>{formatXp(c.xp)} XP</span>
