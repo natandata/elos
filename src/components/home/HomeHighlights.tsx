@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Avatar } from "@/components/Avatar";
 import { createClient } from "@/lib/supabase/server";
 import { HomeVideos } from "@/components/home/HomeVideos";
+import { ChampionsCard } from "@/components/home/ChampionsCard";
 
 export type Highlights = {
   elo: { name: string; points: number } | null;
@@ -36,6 +37,7 @@ export async function HomeHighlights() {
   const { data } = await supabase.rpc("home_highlights");
   return (
     <>
+      <ChampionsCard />
       <HighlightsView h={(data ?? null) as Highlights} />
       <HomeVideos />
     </>
