@@ -10,7 +10,7 @@ export default function ManutencaoPage() {
       <div className="mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--accent)] text-3xl font-black text-[var(--accent-ink)]">E</div>
       <h1 className="text-3xl font-black tracking-tight text-[var(--ink)]">ELOS em manutenção</h1>
       <p className="mt-3 max-w-sm text-sm leading-relaxed text-[var(--muted)]">
-        O aplicativo está fechado para manutenção e não há previsão de retorno. Por enquanto não é possível entrar. Obrigado pela compreensão e por fazer parte do ELOS.
+        O aplicativo está fechado para manutenção. <strong>Voltamos dia 15 de dezembro.</strong> Obrigado pela compreensão e por fazer parte do ELOS.
       </p>
       <p className="mt-6 text-3xl" aria-hidden>🛠️</p>
       <Link href="/admin-access" className="mt-10 text-xs font-medium text-[var(--muted)] underline underline-offset-4">

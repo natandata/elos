@@ -9,7 +9,14 @@ const MAINTENANCE_OPEN_PATHS = ["/manutencao", "/admin-access"];
 export async function proxy(request: NextRequest) {
   // manutenção (a partir de 27/11): só o administrador entra. A tela de manutenção não consulta o banco.
   const maintenance = isMaintenance();
-  if (maintenance && request.nextUrl.pathname === "/manutencao") return NextResponse.next();
+  if (request.nextUrl.pathname === "/manutencao") {
+    if (maintenance) return NextResponse.next();
+    // app reaberto: quem ficou na tela de manutenção (aba ou atalho antigo) volta para o início
+    const url = request.nextUrl.clone();
+    url.pathname = "/";
+    url.search = "";
+    return NextResponse.redirect(url);
+  }
 
   let response = NextResponse.next({ request });
 
