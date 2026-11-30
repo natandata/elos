@@ -1,6 +1,7 @@
 import { Avatar } from "@/components/Avatar";
 import { GradientCard } from "@/components/home/GradientCard";
 import { formatXp } from "@/lib/types";
+import { EIcon } from "@/components/EIcon";
 
 /**
  * Destaque de quem mais ganhou XP nesta semana no Elo (weekly_xp_ranking,
@@ -21,9 +22,7 @@ export function CriaDaSemana({
   return (
     <GradientCard tone="gold" ariaLabel="Cria da semana">
       <div className="flex items-center gap-3">
-        <span className="text-3xl" aria-hidden>
-          👑
-        </span>
+        <EIcon n="crown" s={36} />
         <Avatar url={avatarUrl} name={name} size={40} />
         <div className="min-w-0 flex-1">
           <p className="text-base font-black leading-snug">

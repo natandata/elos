@@ -1,4 +1,5 @@
 import { GradientCard } from "@/components/home/GradientCard";
+import { EIcon } from "@/components/EIcon";
 
 export function OpenChallengeBanner({
   title,
@@ -12,9 +13,7 @@ export function OpenChallengeBanner({
   return (
     <GradientCard tone="gold" title="Desafio entre os Elos">
       <p className="flex items-center gap-2 text-base font-black">
-        <span className="text-xl" aria-hidden>
-          🏆
-        </span>{" "}
+        <EIcon n="trophy" s={28} />{" "}
         {title}
       </p>
       {description ? <p className="mt-1.5 text-sm font-semibold text-[var(--muted)]">{description}</p> : null}

@@ -1,3 +1,5 @@
+import { EIcon } from "@/components/EIcon";
+
 /** Aviso épico da tela inicial: o Cria mais frequente da Escola Bíblica Dominical vira carta na Arena dos Heróis. */
 export function EbdAnnouncement() {
   return (
@@ -24,7 +26,7 @@ export function EbdAnnouncement() {
       ))}
 
       <div className="relative px-5 pb-4 pt-5 text-center">
-        <p className="inline-block rounded-full bg-amber-300 px-3 py-1 text-[11px] font-black uppercase tracking-[0.18em] text-[#2a1457] shadow">⚔️ Arena dos Heróis · nova carta</p>
+        <p className="inline-block rounded-full bg-amber-300 px-3 py-1 text-[11px] font-black uppercase tracking-[0.18em] text-[#2a1457] shadow"><EIcon n="swords" s={16} className="mr-1" /> Arena dos Heróis · nova carta</p>
 
         {/* a carta misteriosa, no estilo das cartas da Arena */}
         <div className="relative mx-auto mt-4 flex h-56 w-40 items-center justify-center">
@@ -39,9 +41,9 @@ export function EbdAnnouncement() {
               <span className="w-full">
                 <span className="block text-sm font-black leading-tight text-amber-100">Cria da EBD</span>
                 <span className="mt-0.5 flex items-center justify-center gap-1 text-[10px] font-black text-white/80">
-                  <span className="rounded-full bg-violet-600 px-1.5 py-0.5">🍞 ?</span>
-                  <span>❤️ ?</span>
-                  <span>⚔️ ?</span>
+                  <span className="rounded-full bg-violet-600 px-1.5 py-0.5"><EIcon n="bread" s={14} /> ?</span>
+                  <span><EIcon n="heart" s={14} /> ?</span>
+                  <span><EIcon n="swords" s={14} /> ?</span>
                 </span>
               </span>
             </div>
@@ -51,12 +53,12 @@ export function EbdAnnouncement() {
         <h2 className="mx-auto mt-5 max-w-sm text-[19px] font-black leading-snug [text-shadow:0_2px_10px_rgba(0,0,0,0.6)]">
           O <span className="text-amber-300">Cria mais frequente</span> da Escola Bíblica Dominical até o fim do ano se tornará uma <span className="text-amber-300">carta</span> no jogo Arena de Heróis
         </h2>
-        <p className="mt-1 text-xs font-bold text-amber-100/80">Será que vai ser você? 👀</p>
+        <p className="mt-1 text-xs font-bold text-amber-100/80">Será que vai ser você? <EIcon n="eyes" s={16} /></p>
       </div>
 
       <div className="relative flex items-center gap-3 border-t-2 border-amber-300/60 bg-black/45 px-4 py-3 backdrop-blur-sm">
         <span className="text-3xl" aria-hidden>
-          📖
+          <EIcon n="book" s={28} />
         </span>
         <p className="min-w-0 text-left text-[13px] font-bold leading-snug">
           <span className="block text-[10px] font-black uppercase tracking-widest text-amber-300">Lembrete</span>A Escola Bíblica Dominical acontece <b className="text-amber-200">todo domingo às 09h</b>, na <b className="text-amber-200">sala 203</b>.

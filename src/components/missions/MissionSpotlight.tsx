@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { SubmitMissionButton } from "@/components/missions/SubmitMissionButton";
 import { formatDate } from "@/lib/types";
+import { EIcon } from "@/components/EIcon";
 
 export type SpotlightMission = {
   assignmentId: string;
@@ -29,7 +30,7 @@ export function MissionSpotlight({
     <section className="mb-5">
       <div className="mb-2 flex items-center justify-between">
         <h2 className="text-sm font-bold uppercase tracking-wide text-[var(--muted)]">
-          🔥 Missões pra fazer
+          <EIcon n="flame" s={20} /> Missões pra fazer
         </h2>
         <Link href="/app/cria/missoes" className="text-xs font-semibold text-[var(--accent-strong)]">
           ver todas
@@ -64,7 +65,7 @@ export function MissionSpotlight({
                         : "border-amber-200 bg-amber-100 text-amber-800"
                     }`}
                   >
-                    🏆 {myEloLeading ? "Seu Elo está na frente" : `${m.leadingEloName} está na frente`} (
+                    <EIcon n="trophy" s={16} /> {myEloLeading ? "Seu Elo está na frente" : `${m.leadingEloName} está na frente`} (
                     {m.leadingEloCount})
                   </span>
                 ) : null}

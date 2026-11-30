@@ -26,6 +26,7 @@ import { HomeHighlights } from "@/components/home/HomeHighlights";
 import { getEloStoriesTray } from "@/lib/stories";
 import { statusDayCutoffUTC } from "@/lib/auth";
 import { formatDate, formatXp, type CareMeeting } from "@/lib/types";
+import { EIcon } from "@/components/EIcon";
 
 // "Online agora" pro contador ao vivo do Elo — mesma janela usada no admin
 // pra marcar presença (ver src/app/app/(shell)/admin/usuarios/page.tsx).
@@ -374,20 +375,20 @@ export default async function CriaDashboard() {
       {topSuggestionRes.data ? (
         <Link href="/app/mural" className="card mb-5 block p-4">
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-bold">💡 Mural de Sugestões</h2>
+            <h2 className="text-sm font-bold"><EIcon n="bulb" s={20} /> Mural de Sugestões</h2>
             <span className="text-xs font-semibold text-[var(--accent-strong)]">ver tudo →</span>
           </div>
           <p className="mt-2 truncate text-sm text-[var(--muted)]">
             "{(topSuggestionRes.data as { content: string }).content}"
           </p>
           <p className="mt-1 text-xs text-[var(--muted)]">
-            🔥 {(topSuggestionRes.data as { hype_count: number }).hype_count} hype — a mais votada até
+            <EIcon n="flame" s={16} /> {(topSuggestionRes.data as { hype_count: number }).hype_count} hype — a mais votada até
             agora
           </p>
         </Link>
       ) : (
         <Link href="/app/mural" className="card mb-5 block p-4">
-          <h2 className="text-sm font-bold">💡 Mural de Sugestões</h2>
+          <h2 className="text-sm font-bold"><EIcon n="bulb" s={20} /> Mural de Sugestões</h2>
           <p className="mt-1 text-sm text-[var(--muted)]">
             O que você gostaria de ver no ELOS? Seja o primeiro a escrever!
           </p>

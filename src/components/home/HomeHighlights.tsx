@@ -3,6 +3,7 @@ import { Avatar } from "@/components/Avatar";
 import { createClient } from "@/lib/supabase/server";
 import { HomeVideos } from "@/components/home/HomeVideos";
 import { ChampionsCard } from "@/components/home/ChampionsCard";
+import { EIcon, type EIconName } from "@/components/EIcon";
 
 export type Highlights = {
   elo: { name: string; points: number } | null;
@@ -19,12 +20,10 @@ function fmtMinutes(min: number): string {
   return m ? `${h} h ${m} min` : `${h} h`;
 }
 
-function Tile({ tone, icon, label, children }: { tone: string; icon: string; label: string; children: React.ReactNode }) {
+function Tile({ tone, icon, label, children }: { tone: string; icon: EIconName; label: string; children: React.ReactNode }) {
   return (
     <div className="relative overflow-hidden rounded-2xl p-3.5 text-[#1d1535]" style={{ background: tone }}>
-      <span className="pointer-events-none absolute -right-2 -top-3 text-6xl opacity-20" aria-hidden>
-        {icon}
-      </span>
+      <EIcon n={icon} s={60} className="pointer-events-none absolute -right-3 -top-3 rotate-12 opacity-25" />
       <p className="text-[10px] font-black uppercase tracking-wider text-[#4a3f66]">{label}</p>
       <div className="mt-1.5">{children}</div>
     </div>
@@ -53,18 +52,16 @@ export function HighlightsView({ h }: { h: Highlights }) {
         <div className="flex items-center justify-between gap-2">
           <p className="text-xs font-black uppercase tracking-wider text-[var(--muted)]">Destaques do ELOS</p>
           <Link href="/app/biblia" className="text-xs font-bold text-[var(--accent-strong)]">
-            📖 Ler a Bíblia
+            <EIcon n="book" s={18} /> Ler a Bíblia
           </Link>
         </div>
 
         <div className="mt-3 grid gap-2.5 sm:grid-cols-3">
-          <Tile tone="linear-gradient(135deg, #fff3b8, #ffd86b)" icon="🏆" label="Top #01 Elo em pontuação">
+          <Tile tone="linear-gradient(135deg, #fff3b8, #ffd86b)" icon="trophy" label="Top #01 Elo em pontuação">
             {h.elo ? (
               <>
                 <p className="flex items-center gap-2 text-base font-black leading-tight">
-                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#f5b301] text-lg" aria-hidden>
-                    🏆
-                  </span>
+                  <EIcon n="trophy" s={36} />
                   <span className="min-w-0 break-words">{h.elo.name}</span>
                 </p>
                 <p className="mt-1 text-sm font-bold text-[#5a4a10]">{Math.floor(h.elo.points).toLocaleString("pt-BR")} pontos</p>
@@ -74,7 +71,7 @@ export function HighlightsView({ h }: { h: Highlights }) {
             )}
           </Tile>
 
-          <Tile tone="linear-gradient(135deg, #ffd9c7, #ffab91)" icon="🔥" label="Maior ofensiva de devocional">
+          <Tile tone="linear-gradient(135deg, #ffd9c7, #ffab91)" icon="flame" label="Maior ofensiva de devocional">
             {h.devotional ? (
               <>
                 <p className="flex items-center gap-2 text-base font-black leading-tight">
@@ -82,7 +79,7 @@ export function HighlightsView({ h }: { h: Highlights }) {
                   <span className="min-w-0 break-words">{cap(h.devotional.name)}</span>
                 </p>
                 <p className="mt-1 text-sm font-bold text-[#7a2d12]">
-                  🔥 {h.devotional.days} {h.devotional.days === 1 ? "dia seguido" : "dias seguidos"}
+                  <EIcon n="flame" s={16} /> {h.devotional.days} {h.devotional.days === 1 ? "dia seguido" : "dias seguidos"}
                 </p>
               </>
             ) : (
@@ -90,14 +87,14 @@ export function HighlightsView({ h }: { h: Highlights }) {
             )}
           </Tile>
 
-          <Tile tone="linear-gradient(135deg, #d6e4ff, #a9c1ff)" icon="📖" label="Mais minutos lendo a Bíblia">
+          <Tile tone="linear-gradient(135deg, #d6e4ff, #a9c1ff)" icon="book" label="Mais minutos lendo a Bíblia">
             {h.bible ? (
               <>
                 <p className="flex items-center gap-2 text-base font-black leading-tight">
                   <Avatar url={h.bible.avatar_url} name={h.bible.name} size={36} />
                   <span className="min-w-0 break-words">{cap(h.bible.name)}</span>
                 </p>
-                <p className="mt-1 text-sm font-bold text-[#1f3a7a]">📖 {fmtMinutes(h.bible.minutes)} lidos no total</p>
+                <p className="mt-1 text-sm font-bold text-[#1f3a7a]"><EIcon n="book" s={16} /> {fmtMinutes(h.bible.minutes)} lidos no total</p>
               </>
             ) : (
               <p className="text-sm font-semibold text-[#4a3f66]">Ninguém leu ainda.</p>

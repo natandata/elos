@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { EIcon, isEIcon, type EIconName } from "@/components/EIcon";
 
 // Linguagem visual da tela de Início: moldura em degradê, miolo no fundo do card, rótulo em caixa alta e blocos pastel.
 
@@ -82,16 +83,20 @@ export function SoftTile({
   children,
 }: {
   tone: keyof typeof SOFT;
-  icon: string;
+  icon: string | EIconName;
   label?: string;
   className?: string;
   children: ReactNode;
 }) {
   return (
     <div className={`relative overflow-hidden rounded-2xl p-3.5 text-[#1d1535] ${className}`} style={{ background: SOFT[tone] }}>
-      <span className="pointer-events-none absolute -right-2 -top-3 text-6xl opacity-20" aria-hidden>
-        {icon}
-      </span>
+      {isEIcon(icon) ? (
+        <EIcon n={icon} s={60} className="pointer-events-none absolute -right-3 -top-3 rotate-12 opacity-25" />
+      ) : (
+        <span className="pointer-events-none absolute -right-2 -top-3 text-6xl opacity-20" aria-hidden>
+          {icon}
+        </span>
+      )}
       {label ? <p className="text-[10px] font-black uppercase tracking-wider text-[#4a3f66]">{label}</p> : null}
       <div className={label ? "mt-1.5" : ""}>{children}</div>
     </div>

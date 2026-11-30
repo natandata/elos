@@ -1,4 +1,5 @@
 import { GradientCard } from "@/components/home/GradientCard";
+import { EIcon } from "@/components/EIcon";
 
 /** Dias entre hoje e a data do evento (Brasília), sem passar por fuso horário
  *  — mesmo truque de "YYYY-MM-DD" + T00:00:00 usado no resto do app. */
@@ -36,9 +37,7 @@ export function EventCountdown({ title, eventDate }: { title: string; eventDate:
     <GradientCard tone="aurora" href="/app/agenda" ariaLabel="Próximo evento">
       <div className="flex items-center justify-between gap-3 text-base font-bold">
         <span className="flex items-center gap-2">
-          <span className="text-xl" aria-hidden>
-            🔥
-          </span>
+          <EIcon n="flame" s={28} />
           <span>{label}</span>
         </span>
         <span className="text-xl text-[var(--accent-strong)]" aria-hidden>

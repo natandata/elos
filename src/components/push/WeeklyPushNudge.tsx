@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { getExistingSubscription, pushSupported, subscribeToPush } from "@/lib/push-client";
 import { deletePushSubscription, savePushSubscription } from "@/lib/actions/push";
+import { EIcon } from "@/components/EIcon";
 
 type Status = "loading" | "unsupported" | "unset" | "on" | "off" | "denied";
 
@@ -76,7 +77,7 @@ export function WeeklyPushNudge({ eligible }: { eligible: boolean }) {
 
   return (
     <div className="card mb-4 border-2 border-[var(--accent)] p-4">
-      <p className="text-sm font-bold">🔔 Não perca as novidades do ELOS!</p>
+      <p className="text-sm font-bold"><EIcon n="bell" s={18} /> Não perca as novidades do ELOS!</p>
       <p className="mt-1 text-xs text-[var(--muted)]">
         Quase tudo que rola por aqui — missão nova, XP, mensagens, eventos — só chega até você por
         notificação. Sem ativar, você fica sabendo depois de todo mundo (ou nem fica). Ativa agora,
