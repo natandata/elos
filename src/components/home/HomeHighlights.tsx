@@ -32,12 +32,12 @@ function Tile({ tone, icon, label, children }: { tone: string; icon: string; lab
 }
 
 /** Destaques no topo do Início (Elo nº 1, ofensiva, Bíblia) e, logo abaixo, o card de vídeos do dia. */
-export async function HomeHighlights() {
+export async function HomeHighlights({ champions = true }: { champions?: boolean }) {
   const supabase = await createClient();
   const { data } = await supabase.rpc("home_highlights");
   return (
     <>
-      <ChampionsCard />
+      {champions ? <ChampionsCard /> : null}
       <HighlightsView h={(data ?? null) as Highlights} />
       <HomeVideos />
     </>

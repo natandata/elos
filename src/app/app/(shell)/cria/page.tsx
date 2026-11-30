@@ -10,7 +10,8 @@ import { needsWeeklyPushNudge, requireRole } from "@/lib/auth";
 import { createClient } from "@/lib/supabase/server";
 import { WeeklyPushNudge } from "@/components/push/WeeklyPushNudge";
 import { CriaCareMeetingCard } from "@/components/care/CriaCareMeetingCard";
-import { XpBar } from "@/components/XpBar";
+import { IosProgress, IosTitle, IosToday } from "@/components/home/IosHome";
+import { ChampionsCard } from "@/components/home/ChampionsCard";
 import { HojeNoElos } from "@/components/HojeNoElos";
 import { EventCountdown } from "@/components/EventCountdown";
 import { CriaDaSemana } from "@/components/CriaDaSemana";
@@ -242,11 +243,19 @@ export default async function CriaDashboard() {
   ).filter((r) => r.missions?.due_date === todayStr).length;
 
   return (
-    <>
-      <PageHeader title={`Olá, ${(profile.full_name || "Cria").split(" ")[0]}!`} subtitle={eloName} />
-      <ReliquiasWinners userId={profile.id} />
+    <div className="ios-home">
+      <IosTitle title={`Olá, ${(profile.full_name || "Cria").split(" ")[0]}`} />
 
-      <HomeHighlights />
+      <StoriesTray entries={storiesTray} myUserId={profile.id} />
+
+      <ReliquiasWinners userId={profile.id} />
+      <ChampionsCard />
+
+      <IosProgress xp={profile.xp} position={position} eloName={eloName} available={pendingRes.count ?? 0} awaiting={awaitingRes.count ?? 0} />
+
+      <IosToday />
+
+      <HomeHighlights champions={false} />
 
       <WeeklyPushNudge eligible={showPushNudge} />
 
@@ -255,21 +264,6 @@ export default async function CriaDashboard() {
       <EbdAnnouncement />
 
       <ArenaLaunchCard />
-
-      <Link
-        href="/app/chat/ajuda"
-        className="mb-5 flex items-center justify-between gap-3 rounded-2xl border-2 border-[var(--accent)] bg-[var(--accent-soft)] px-5 py-4 text-[var(--accent-strong)]"
-      >
-        <span className="flex items-center gap-2.5 text-lg font-black">
-          <span className="text-2xl" aria-hidden>
-            🆘
-          </span>{" "}
-          Preciso de ajuda
-        </span>
-        <span className="text-sm font-bold opacity-80">Falar com meu líder →</span>
-      </Link>
-
-      <StoriesTray entries={storiesTray} myUserId={profile.id} />
 
       <GamesBanner
         done={gamesDone}
@@ -323,38 +317,6 @@ export default async function CriaDashboard() {
           ))}
         </section>
       ) : null}
-
-      <section className="mb-5 grid gap-3 sm:grid-cols-3">
-        <div
-          data-tour="xp-card"
-          className="rounded-2xl bg-[var(--accent)] p-5 text-[var(--accent-ink)] sm:col-span-2"
-        >
-          <p className="text-xs font-bold uppercase tracking-wide opacity-80">Seu XP</p>
-          <p className="mt-1 text-4xl font-black tabular-nums">{formatXp(profile.xp)}</p>
-          <div className="mt-3">
-            <XpBar xp={profile.xp} tone="onAccent" />
-          </div>
-          <p className="mt-2 text-sm font-semibold opacity-90">
-            {position > 0 ? `#${position} no seu Elo` : "Sem posição ainda"}
-          </p>
-        </div>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-1">
-          <Link href="/app/cria/missoes" className="card p-4">
-            <p className="text-2xl" aria-hidden>
-              🎯
-            </p>
-            <p className="mt-1 text-3xl font-black tabular-nums leading-none">{pendingRes.count ?? 0}</p>
-            <p className="mt-1 text-xs font-bold text-[var(--muted)]">Disponíveis</p>
-          </Link>
-          <Link href="/app/cria/missoes" className="card p-4">
-            <p className="text-2xl" aria-hidden>
-              ⏳
-            </p>
-            <p className="mt-1 text-3xl font-black tabular-nums leading-none">{awaitingRes.count ?? 0}</p>
-            <p className="mt-1 text-xs font-bold text-[var(--muted)]">Aguardando</p>
-          </Link>
-        </div>
-      </section>
 
       <section className="mb-5 grid gap-3 md:grid-cols-2">
         <Card>
@@ -461,6 +423,6 @@ export default async function CriaDashboard() {
           </div>
         )}
       </section>
-    </>
+    </div>
   );
 }
