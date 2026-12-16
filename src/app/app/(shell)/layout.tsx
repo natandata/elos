@@ -94,6 +94,7 @@ const NAV: Record<string, NavItem[]> = {
     { href: "/app/elogram", label: "Elogram", icon: "📸" },
     { href: "/app/spotcria", label: "Spot Cria", icon: "🎧" },
     { href: "/app/jogos", label: "Sala de Jogos", icon: "🎮" },
+    { href: "/app/loja-dos-cria", label: "Loja dos CRIA", icon: "🛍️" },
   ],
   cria: [
     {
@@ -119,6 +120,7 @@ const NAV: Record<string, NavItem[]> = {
     { href: "/app/elogram", label: "Elogram", icon: "📸" },
     { href: "/app/spotcria", label: "Spot Cria", icon: "🎧" },
     { href: "/app/jogos", label: "Sala de Jogos", icon: "🎮" },
+    { href: "/app/loja-dos-cria", label: "Loja dos CRIA", icon: "🛍️" },
   ],
   guardian: [
     { href: "/app/elogram", label: "Elogram", icon: "📸" },

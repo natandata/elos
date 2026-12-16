@@ -6,6 +6,7 @@ import { revalidatePath } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { sendPushToUsers } from "@/lib/push-server";
+import { isSeasonPause, LEADER_MISSIONS_PAUSED } from "@/lib/season-pause";
 import type { MissionType } from "@/lib/types";
 
 type Result = { error?: string; ok?: boolean };
@@ -65,6 +66,7 @@ function revalidateMissions() {
 export async function createMission(_prev: Result | null, formData: FormData): Promise<Result> {
   const { supabase, profile } = await currentProfile();
   if (profile.role === "cria") return { error: "Sem permissão para criar missões." };
+  if (profile.role === "leader" && isSeasonPause()) return { error: LEADER_MISSIONS_PAUSED };
 
   const title = String(formData.get("title") ?? "").trim();
   const description = String(formData.get("description") ?? "").trim() || null;
@@ -274,6 +276,7 @@ export async function deleteMission(_prev: Result | null, formData: FormData): P
  */
 export async function duplicateMission(_prev: Result | null, formData: FormData): Promise<Result> {
   const { supabase, profile } = await currentProfile();
+  if (profile.role === "leader" && isSeasonPause()) return { error: LEADER_MISSIONS_PAUSED };
   const id = String(formData.get("id") ?? "");
   if (!id) return { error: "Missão inválida." };
 

@@ -14,6 +14,7 @@ import {
 } from "@/lib/types";
 import { ApprovalItem, type PendingReview } from "./ApprovalItem";
 import { LeaderMissionsToggle } from "./LeaderMissionsToggle";
+import { isSeasonPause, LEADER_MISSIONS_PAUSED } from "@/lib/season-pause";
 import { MissionComposer, type CriaOption, type LeaderOption } from "./MissionComposer";
 import { MissionManagerCard, type ManagedMission } from "./MissionManagerCard";
 import { XpApprovalItem, type PendingXp } from "./XpApprovalItem";
@@ -209,14 +210,21 @@ export async function MissionsWorkspace({ profile }: { profile: Profile }) {
         }
       />
 
-      <MissionComposer
-        elos={elos}
-        crias={crias}
-        leaders={isAdmin ? leaders : undefined}
-        canTargetAll={isAdmin}
-        defaultEloId={isAdmin ? null : profile.elo_id}
-        maxXp={maxXp}
-      />
+      {!isAdmin && isSeasonPause() ? (
+        <div className="card mb-5 p-4">
+          <p className="font-bold">Missões em pausa</p>
+          <p className="text-xs text-[var(--muted)]">{LEADER_MISSIONS_PAUSED}</p>
+        </div>
+      ) : (
+        <MissionComposer
+          elos={elos}
+          crias={crias}
+          leaders={isAdmin ? leaders : undefined}
+          canTargetAll={isAdmin}
+          defaultEloId={isAdmin ? null : profile.elo_id}
+          maxXp={maxXp}
+        />
+      )}
 
       {isAdmin && pendingXp.length > 0 ? (
         <section className="mb-6">
