@@ -1,5 +1,6 @@
 "use client";
 
+import { isSeasonPause } from "@/lib/season-pause";
 import { useActionState, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -325,9 +326,11 @@ export function FeedComposer({
                 {destination === "explorar" && dailyPrompt ? (
                   <p className="mb-3 flex flex-wrap items-center gap-1.5 text-xs font-semibold text-[var(--accent-strong)]">
                     💡 Tema de hoje: {dailyPrompt}
-                    <span className="chip border-[var(--accent)] bg-[var(--accent-soft)] !px-1.5 !py-0">
-                      +1 XP
-                    </span>
+                    {isSeasonPause() ? null : (
+                      <span className="chip border-[var(--accent)] bg-[var(--accent-soft)] !px-1.5 !py-0">
+                        +1 XP
+                      </span>
+                    )}
                   </p>
                 ) : (
                   <div className="mb-3" />
@@ -442,7 +445,7 @@ export function FeedComposer({
                         <input type="hidden" name="theme_confirmed" value={themeConfirmed && !themeDone ? "true" : "false"} />
                         {themeDone ? (
                           <p className="rounded-xl border border-[var(--line)] p-2.5 text-xs text-[var(--muted)]">
-                            ✅ Você já ganhou o XP do Tema do dia hoje. Ele vale 1 vez por dia, então outros posts não rendem XP.
+                            {isSeasonPause() ? "✅ Você já cumpriu o Tema do dia hoje." : "✅ Você já ganhou o XP do Tema do dia hoje. Ele vale 1 vez por dia, então outros posts não rendem XP."}
                           </p>
                         ) : (
                         <label className="flex items-start gap-2 rounded-xl border border-[var(--line)] p-2.5 text-xs">
@@ -456,12 +459,12 @@ export function FeedComposer({
                             {pairPartner ? (
                               <>
                                 Esse post é pra cumprir o tema em dupla com {pairPartner}?{" "}
-                                <span className="font-semibold text-[var(--accent-strong)]">+1 XP quando vocês dois postarem</span>
+                                {isSeasonPause() ? null : <span className="font-semibold text-[var(--accent-strong)]">+1 XP quando vocês dois postarem</span>}
                               </>
                             ) : (
                               <>
                                 Esse post é pra cumprir o tema do dia?{" "}
-                                <span className="font-semibold text-[var(--accent-strong)]">+1 XP</span>
+                                {isSeasonPause() ? null : <span className="font-semibold text-[var(--accent-strong)]">+1 XP</span>}
                               </>
                             )}
                           </span>

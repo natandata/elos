@@ -1,3 +1,4 @@
+import { isSeasonPause } from "@/lib/season-pause";
 import Link from "next/link";
 import { Avatar } from "@/components/Avatar";
 import type { DailyTheme } from "@/lib/feedPrompts";
@@ -36,9 +37,11 @@ export function DailyThemeCard({ theme, streak, pair }: { theme: DailyTheme; str
           <div className="min-w-0 flex-1">
             <p className="flex flex-wrap items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.14em] text-white/90">
               {pair ? "Tema em dupla" : "Tema do dia"}
-              <span className="rounded-full bg-yellow-300 px-2 py-0.5 text-[10px] font-black tracking-normal text-yellow-950">
-                +1 XP
-              </span>
+              {isSeasonPause() ? null : (
+                <span className="rounded-full bg-yellow-300 px-2 py-0.5 text-[10px] font-black tracking-normal text-yellow-950">
+                  +1 XP
+                </span>
+              )}
             </p>
             <p className="mt-1 text-[17px] font-extrabold leading-snug [text-shadow:0_1px_0_rgba(0,0,0,0.2)]">{theme.text}</p>
             {!pair && streak > 0 ? (
@@ -57,16 +60,16 @@ export function DailyThemeCard({ theme, streak, pair }: { theme: DailyTheme; str
               </Link>
               <p className="min-w-0 flex-1 text-sm font-bold leading-snug">
                 {done ? (
-                  <>✅ Dupla completa com {pair.partnerName}! Vocês dois ganharam +1 XP.</>
+                  <>✅ Dupla completa com {pair.partnerName}! {isSeasonPause() ? "" : "Vocês dois ganharam +1 XP."}</>
                 ) : waitingPartner ? (
                   <>
                     ⏳ Você já postou! Falta {pair.partnerName} postar.{" "}
-                    <span className="font-semibold">Chame a sua dupla: vocês só ganham o +1 XP quando os dois postarem.</span>
+                    <span className="font-semibold">{isSeasonPause() ? "Chame a sua dupla pra postar também." : "Chame a sua dupla: vocês só ganham o +1 XP quando os dois postarem."}</span>
                   </>
                 ) : partnerFirst ? (
-                  <>{pair.partnerName} já postou o tema! Poste o seu agora para vocês dois ganharem +1 XP.</>
+                  <>{pair.partnerName} já postou o tema! {isSeasonPause() ? "Poste o seu agora pra completar a dupla." : "Poste o seu agora para vocês dois ganharem +1 XP."}</>
                 ) : (
-                  <>👯 Sua dupla de hoje é {pair.partnerName}. Os dois precisam postar o tema para ganhar +1 XP.</>
+                  <>👯 Sua dupla de hoje é {pair.partnerName}. {isSeasonPause() ? "Os dois precisam postar o tema." : "Os dois precisam postar o tema para ganhar +1 XP."}</>
                 )}
               </p>
             </div>

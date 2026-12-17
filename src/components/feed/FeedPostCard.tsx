@@ -1,5 +1,6 @@
 "use client";
 
+import { isSeasonPause } from "@/lib/season-pause";
 import { useActionState, useEffect, useOptimistic, useRef, useState, useTransition } from "react";
 import Link from "next/link";
 import {
@@ -455,11 +456,11 @@ export function FeedPostCard({
 
         {post.themeXpAwarded && !post.themeXpRevoked ? (
           <p className="mt-1.5 inline-flex items-center gap-1 rounded-full border border-[var(--accent)] bg-[var(--accent-soft)] px-2.5 py-0.5 text-xs font-bold text-[var(--accent-strong)]">
-            ✨ Tema do dia — +1 XP
+            {isSeasonPause() ? "✨ Tema do dia" : "✨ Tema do dia — +1 XP"}
           </p>
         ) : post.themeConfirmed && !post.themeXpRevoked ? (
           <p className="mt-1.5 inline-flex items-center gap-1 rounded-full border border-[var(--line)] px-2.5 py-0.5 text-xs font-bold text-[var(--muted)]">
-            👯 Tema em dupla — o XP sai quando a dupla postar também
+            {isSeasonPause() ? "👯 Tema em dupla — falta a dupla postar" : "👯 Tema em dupla — o XP sai quando a dupla postar também"}
           </p>
         ) : post.themeXpRevoked ? (
           <p className="mt-1.5 inline-flex items-center gap-1 rounded-full border border-[var(--line)] px-2.5 py-0.5 text-xs font-bold text-[var(--muted)]">
