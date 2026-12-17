@@ -37,6 +37,41 @@ const THEMES: readonly DailyTheme[] = [
   { emoji: "⚽", text: "Seu esporte ou brincadeira favorita" },
 ];
 
+// A partir de 18/12/2026: só temas engraçados (foi o que engajou).
+const FUNNY_THEMES: readonly DailyTheme[] = [
+  { emoji: "😴", text: "A pior foto sua dormindo que alguém já tirou" },
+  { emoji: "🐶", text: "Seu pet com cara de quem deve dinheiro" },
+  { emoji: "🤳", text: "Recrie uma foto sua de quando era criança" },
+  { emoji: "🍳", text: "Sua pior tentativa de cozinhar" },
+  { emoji: "🌊", text: "Sua cara quando o Mar Vermelho abriu" },
+  { emoji: "🎤", text: "Você cantando louvor no chuveiro (versão foto)" },
+  { emoji: "🧓", text: "Imite uma foto de perfil de tia no Facebook" },
+  { emoji: "👟", text: "O calçado mais sofrido da sua casa" },
+  { emoji: "🐳", text: "Você quando Deus manda ir pra um lado e você vai pro outro (modo Jonas)" },
+  { emoji: "🪪", text: "A foto de documento que te humilha (tampe os dados!)" },
+  { emoji: "🤪", text: "Sua careta mais criativa" },
+  { emoji: "🎄", text: "O item mais aleatório da decoração da sua casa" },
+  { emoji: "🕺", text: "Congele no pior passinho de dança possível" },
+  { emoji: "📸", text: "O último print inexplicável da sua galeria" },
+  { emoji: "😐", text: "Sua cara quando o culto acaba e sua mãe ainda tá conversando" },
+  { emoji: "🧢", text: "Monte o look mais sem noção com o que tiver no armário" },
+  { emoji: "🍕", text: "O lanche que você comeria no céu" },
+  { emoji: "✏️", text: "Desenhe alguém do Elo de memória (com todo respeito)" },
+  { emoji: "🦁", text: "Sua versão Daniel: você sobrevivendo à cova (pode ser o seu cachorro)" },
+  { emoji: "🛌", text: "Você “indo dormir cedo hoje”" },
+  { emoji: "👯", text: "Você e um amigo recriando uma capa de filme" },
+  { emoji: "🥔", text: "Dê um rosto pra uma fruta, legume ou objeto" },
+  { emoji: "📦", text: "Você quando diz “tô chegando” e nem saiu de casa" },
+  { emoji: "😎", text: "Pose de influenciador no lugar menos glamouroso que achar" },
+  { emoji: "🌳", text: "Sua versão Zaqueu: você tentando enxergar alguma coisa" },
+  { emoji: "🍫", text: "Sua cara quando pedem “me dá um pedaço?”" },
+  { emoji: "🏆", text: "A conquista mais inútil da sua vida" },
+  { emoji: "🎒", text: "A coisa mais estranha que tá no seu bolso ou na sua bolsa" },
+  { emoji: "☀️", text: "Você vs. o calor de hoje" },
+  { emoji: "🤣", text: "A foto mais engraçada da sua galeria" },
+];
+const FUNNY_FROM = Date.UTC(2026, 11, 18) / 86_400_000;
+
 function todayBR(): string {
   return new Date().toLocaleDateString("en-CA", { timeZone: "America/Sao_Paulo" });
 }
@@ -45,7 +80,8 @@ function todayBR(): string {
 export function dailyFeedTheme(): DailyTheme {
   const [y, m, d] = todayBR().split("-").map(Number);
   const day = Math.floor(Date.UTC(y, m - 1, d) / 86_400_000);
-  return THEMES[day % THEMES.length];
+  const list = day >= FUNNY_FROM ? FUNNY_THEMES : THEMES;
+  return list[day % list.length];
 }
 
 /** Só o texto (com o emoji na frente), pra mostrar dentro do formulário de postar. */
